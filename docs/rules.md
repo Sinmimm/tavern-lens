@@ -23,7 +23,21 @@ floored at 0. A clean source scores 100.
 | TL-005 | Medium | `Render` panics or returns unescaped user-controlled content |
 | TL-006 | Low | Cross-realm call without an explicit allow-list of callee paths |
 | TL-007 | Low | Storage growth without a bound (unbounded maps/slices in realm state) |
-| TL-008 | Medium | Version diff: a finding fixed in v(n) that reappears in v(n+1) (regression) |
+| TL-008 | Medium | Version diff: a finding fixed in v(n) that reappears in v(n+1) (regression) — partially covered: `tavernlens diff` flags findings present in both versions as persistent (regression candidates) |
+
+## Known limitations (v0)
+
+- TL-003 is a plain substring check (`"gno.land/r/` anywhere in the
+  source). It also fires on a string constant that merely mentions a
+  realm path — e.g. the live `gnometavern` realm on Onyx defines
+  `RealmPath = "gno.land/r/..."` and scores 80/100 on this alone.
+  The Gno checker (`RuleTL003`) and the CLI share the detector, so
+  reports stay consistent; refining TL-003 to import statements only is
+  a v0.2.0 candidate (requires a rule-set version bump).
+- Function-body attribution in `audit` uses brace matching, so braces
+  inside string literals can misattribute a finding to a neighbouring
+  function. Findings themselves are computed on the whole file and are
+  unaffected.
 
 ## Non-goals
 

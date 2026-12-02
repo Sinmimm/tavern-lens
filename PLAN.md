@@ -18,7 +18,12 @@
 - [ ] Wait for GPAS auto-approval (new packages start inert on Onyx)
 - [ ] CLI `audit <realm-path>` mode: fetch source via Onyx RPC
       (`https://rpc.onyx.testnets.gno.land:443`, chain-id `onyx-1`)
+      — **DONE 2 Des 2026** (local dir + on-chain path via ABCI `vm/qfile`,
+      report: findings + functions at risk + API + dependencies + summary;
+      verified live on the `gnometavern` realm, score 80/100)
 - [ ] Version-diff report (audit v1 vs v2 of the same realm)
+      — **DONE 2 Des 2026** (`diff <old> <new>`, local or on-chain;
+      functions/imports/findings fixed-new-persistent + score delta)
 - [ ] Demo video (walkthrough of a live on-chain audit)
 - [ ] DoraHacks submission (public repo link + demo video)
 

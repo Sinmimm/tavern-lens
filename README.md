@@ -16,7 +16,7 @@ Built for the **Gnome Tavern Hackathon** (Gno.land) on DoraHacks.
 |---|---|---|
 | Pure checker package | `p/tavernlens/` | v0 rules implemented, `gno test` green |
 | Demo target realm | `r/demo/` | Intentionally flawed counter, audit target |
-| Thin CLI | `cmd/tavernlens/` | `check` a local realm path, mirror of the Gno rules |
+| Thin CLI | `cmd/tavernlens/` | `check` local, `audit` (local + on-chain via Onyx RPC), `diff` version-diff |
 | Rule catalogue | `docs/rules.md` | Implemented vs planned rules |
 | Roadmap | `PLAN.md` | Run 2: Onyx deploy + demo video |
 
@@ -41,6 +41,13 @@ gnodev .
 
 # 4. Audit a realm source tree with the CLI
 go run ./cmd/tavernlens check ./r/demo
+go run ./cmd/tavernlens audit ./r/demo
+
+# 5. Audit a realm live on Onyx (fetches source via vm/qfile)
+go run ./cmd/tavernlens audit gno.land/r/<addr>/demo
+
+# 6. Diff two versions of a realm
+go run ./cmd/tavernlens diff ./r/demo ./r/demo-v2
 ```
 
 ## How it works
@@ -66,11 +73,24 @@ Full catalogue and planned rules: [`docs/rules.md`](docs/rules.md).
 
 ## Run 2 plan (Onyx testnet)
 
-- Deploy `p/tavernlens` and `r/demo` to Onyx (`onyx-1`).
+- Deploy `p/tavernlens` and `r/demo` to Onyx (`onyx-1`) — **blocked: faucet
+  captcha, deployer `g1dj3fd3z7eqwpdgdwd3n95uscf7h9l4snfuq8r8` unfunded**.
 - CLI gains an `audit <realm-path>` mode that fetches source from the
-  Onyx RPC instead of a local directory.
-- Version-diff report between two on-chain versions of a realm.
-- Demo video walkthrough of a live audit.
+  Onyx RPC instead of a local directory — **done (2 Des 2026)**: `audit`
+  accepts a local directory or an on-chain `gno.land/r/...` /
+  `gno.land/p/...` path, fetched via ABCI `vm/qfile` against the Onyx RPC
+  (default `https://rpc.onyx.testnets.gno.land:443`, 3 retries per query).
+  The report lists findings, functions at risk, exported API, dependencies,
+  and a summary with the 0–100 score. Verified live against the
+  `gnometavern` realm on Onyx: 2 files, 25 functions, 1 finding (TL-003),
+  score 80/100.
+- Version-diff report between two on-chain versions of a realm — **done
+  (2 Des 2026)**: `diff <old> <new>` works on local dirs and on-chain
+  paths; reports functions added/removed/changed, imports added/removed,
+  findings fixed/new/persistent (persistent = regression candidate, TL-008),
+  and the score delta.
+- Demo video (walkthrough of a live on-chain audit) — draft done, final
+  after Onyx deploy.
 
 ## Why this, why now
 
